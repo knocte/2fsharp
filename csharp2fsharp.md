@@ -183,18 +183,15 @@ finally
 You may think this is an F# downside but try-catch-finally blocks are extremely rare, especially given the `using` construct (for `IDisposable`) in C#:
 
 ```csharp
-using (var reader = new StreamReader(someFile))
-{
-    DoStuff(reader);
-}
+using var reader = new StreamReader(someFile);
+DoStuff(reader);
 ```
 which in F# becomes
 ```fsharp
 use reader = new StreamReader(someFile)
 DoStuff(reader)
 ```
-* No need for nesting a sub-block when using `use`
-* Therefore, the resource will be disposed when it goes out of scope (the function ends).
+Just like with C#'s `using var`, the resource will be disposed when it goes out of scope (the function ends).
 
 
 ### Example 5: Avoiding nulls and ignoring things
