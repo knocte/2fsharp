@@ -124,12 +124,12 @@ Environment.Exit(exitCode)
 
 ```csharp
 var intArray = new int[] { 1, 2, 3 };
-var intList = new List<int>({ 4, 5, 6 });
+var intList = new List<int> { 4, 5, 6 };
 IEnumerable<int> sequenceOfIntegers = intList;
-var dictionary = new Dictionary<int,string>() {
+var dictionary = new Dictionary<string, int>() {
     { "One", 1 },
     { "Two", 2 }
-}
+};
 ```
 becomes the following (take in account you don't need the type annotations in F#, we just add them for reference):
 ```fsharp
